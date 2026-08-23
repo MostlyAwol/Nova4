@@ -1,0 +1,16 @@
+[project]
+name = "nova4"
+version = "0.1.0"
+description = "Elite Dangerous journal event pipeline"
+requires-python = ">=3.11"
+dependencies = ["watchdog>=6,<7"]
+
+[project.scripts]
+nova4 = "nova4.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["nova4*"]
