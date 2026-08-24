@@ -52,6 +52,7 @@ Prefer:
 - comments explaining why unusual Elite Dangerous handling is necessary;
 - simple SQLite access through shared database code;
 - data-driven lookup tables for name normalization.
+- common popular libraries are welcomed when they make it easier to review the code.
 
 Avoid unless clearly needed:
 
