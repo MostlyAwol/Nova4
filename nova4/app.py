@@ -30,6 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def run(journal_directory: Path, database_path: Path):
     database = Database(database_path)
+    state_systems.initialize(database)
     root = tk.Tk()
     gui = RawEventWindow(root)
     pipeline = EventPipeline(database, gui.add_raw_event)

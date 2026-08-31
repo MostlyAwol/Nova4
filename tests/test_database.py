@@ -20,3 +20,12 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(row["event_name"], "Scan")
             self.assertEqual(row["raw_json"], raw_json)
             database.close()
+
+    def test_state_data_round_trips_as_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Database(Path(directory) / "nova4.sqlite3")
+
+            database.save_state("ship", {"fuel_tons": 12.5})
+
+            self.assertEqual(database.load_state("ship"), {"fuel_tons": 12.5})
+            database.close()

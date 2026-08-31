@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from pathlib import Path
 
@@ -59,9 +60,10 @@ class Database:
         row = self.connection.execute(
             "SELECT data_json FROM states WHERE name = ?", (name,)
         ).fetchone()
-        return None if row is None else row["data_json"]
+        return None if row is None else json.loads(row["data_json"])
 
-    def save_state(self, name: str, data_json: str):
+    def save_state(self, name: str, data: dict):
+        data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         self.connection.execute(
             """
             INSERT INTO states (name, data_json, updated_at)
